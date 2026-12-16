@@ -25,8 +25,10 @@ class AplikasiMobile extends Model
 
     public function getGambarUrlAttribute(): string
     {
-        if ($this->gambar && str_starts_with($this->gambar, 'images/')) {
-            return asset($this->gambar);
+        $publicImagePath = $this->getPublicImageRelativePath();
+
+        if ($publicImagePath !== null) {
+            return asset($publicImagePath);
         }
 
         if ($this->gambar) {
@@ -38,8 +40,10 @@ class AplikasiMobile extends Model
 
     public function getGambarPathAttribute(): string
     {
-        if ($this->gambar && str_starts_with($this->gambar, 'images/')) {
-            $path = public_path($this->gambar);
+        $publicImagePath = $this->getPublicImageRelativePath();
+
+        if ($publicImagePath !== null) {
+            $path = public_path($publicImagePath);
 
             return is_file($path) ? $path : public_path('images/no-image.png');
         }
@@ -53,5 +57,28 @@ class AplikasiMobile extends Model
         }
 
         return public_path('images/no-image.png');
+    }
+
+    private function getPublicImageRelativePath(): ?string
+    {
+        if (! $this->gambar) {
+            return null;
+        }
+
+        $imagePath = ltrim(str_replace('\\', '/', $this->gambar), '/');
+
+        if (str_starts_with($imagePath, 'public/images/')) {
+            $imagePath = substr($imagePath, strlen('public/'));
+        }
+
+        if (str_starts_with($imagePath, 'images/')) {
+            return $imagePath;
+        }
+
+        if (basename($imagePath) === $imagePath && is_file(public_path('images/'.$imagePath))) {
+            return 'images/'.$imagePath;
+        }
+
+        return null;
     }
 }

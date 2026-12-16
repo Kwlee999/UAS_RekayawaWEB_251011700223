@@ -23,6 +23,8 @@ class AplikasiMobileTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('Selamat Datang di Data Aplikasi Mobile')
+            ->assertSee('id="navbarPublic"', false)
+            ->assertSee('href="'.route('login').'"', false)
             ->assertDontSee('WhatsApp Messenger');
     }
 
@@ -268,5 +270,12 @@ class AplikasiMobileTest extends TestCase
         $this->assertSame(public_path('images/whatsapp.jpeg'), $denganGambarPublik->gambar_path);
         $this->assertSame(public_path('images/no-image.png'), $gambarHilang->gambar_path);
         $this->assertSame(public_path('images/no-image.png'), $tanpaGambar->gambar_path);
+    }
+
+    public function test_gambar_url_resolves_bare_filename_from_public_images(): void
+    {
+        $aplikasi = AplikasiMobile::factory()->make(['gambar' => 'whatsapp.jpeg']);
+
+        $this->assertSame(asset('images/whatsapp.jpeg'), $aplikasi->gambar_url);
     }
 }

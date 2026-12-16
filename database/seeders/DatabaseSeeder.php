@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\AplikasiMobile;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,7 +16,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Administrator',
                 'email' => 'admin@example.com',
-                'password' => 'admin123',
+                'password' => Hash::make('admin123'),
                 'email_verified_at' => now(),
             ]
         );
