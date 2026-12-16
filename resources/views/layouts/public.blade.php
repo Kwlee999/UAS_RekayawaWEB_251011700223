@@ -35,9 +35,24 @@
                         <a class="nav-link {{ request()->routeIs('contact', 'contact.store') ? 'active' : '' }}" href="{{ route('contact') }}">Kontak</a>
                     </li>
                 </ul>
-                <a class="btn btn-light btn-sm" href="{{ route('login') }}">
-    Login
-</a>
+                @auth
+                    <span class="navbar-text text-white me-3">
+                        {{ auth()->user()->username ?? auth()->user()->name }}
+                    </span>
+                    <a class="btn btn-light btn-sm me-2" href="{{ route('aplikasi-mobile.index') }}">
+                        Dashboard
+                    </a>
+                    <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                        @csrf
+                        <button type="submit" class="btn btn-outline-light btn-sm">
+                            Logout
+                        </button>
+                    </form>
+                @else
+                    <a class="btn btn-light btn-sm" href="{{ route('login') }}">
+                        Login
+                    </a>
+                @endauth
             </div>
         </div>
     </nav>

@@ -28,6 +28,32 @@ class AplikasiMobileTest extends TestCase
             ->assertDontSee('WhatsApp Messenger');
     }
 
+    public function test_guest_can_open_login_form_from_public_navigation(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('href="'.route('login').'"', false);
+
+        $this->get('/login')
+            ->assertOk()
+            ->assertSee('Form Login')
+            ->assertSee('Masukkan username')
+            ->assertSee('Masukkan password');
+    }
+
+    public function test_authenticated_user_sees_dashboard_and_logout_in_public_navigation(): void
+    {
+        $user = User::factory()->create(['username' => 'admin']);
+
+        $this->actingAs($user)
+            ->get('/')
+            ->assertOk()
+            ->assertSee('Dashboard')
+            ->assertSee('Logout')
+            ->assertSee('href="'.route('aplikasi-mobile.index').'"', false)
+            ->assertSee('action="'.route('logout').'"', false);
+    }
+
     public function test_guest_can_view_aplikasi_catalog_page(): void
     {
         AplikasiMobile::factory()->create([
